@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Github, Globe, Code, Database, Zap, Shield } from "lucide-react";
+
+// Placeholder content: keep out of search results until it holds real projects.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function ProjectsPage() {
   const projects = [

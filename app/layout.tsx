@@ -1,21 +1,61 @@
-import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Gochi_Hand, Host_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
+import { profile } from "@/app/data/profile";
+import { siteUrl, yearsOfExperience } from "@/lib/site";
+import InkDefs from "@/components/ink/InkDefs";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const hostGrotesk = Host_Grotesk({
+  variable: "--font-host-grotesk",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
+const stackSans = localFont({
+  src: "./fonts/StackSansText-Variable.woff2",
+  variable: "--font-stack-sans",
+  weight: "200 700",
+  display: "swap",
+});
+
+const gochi = Gochi_Hand({
+  variable: "--font-gochi",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const description = `${profile.name} is a ${profile.role.toLowerCase()} with ${yearsOfExperience()}+ years of React, Next.js and TypeScript in production. ${profile.availability}.`;
+
 export const metadata: Metadata = {
-  title: "Ankit - Frontend Developer",
-  description: "Frontend developer with 3+ years of experience in React, Next.js, and TypeScript. Creating high-performance web applications and leading development teams.",
-  icons: {
-    icon: '/ankit-mangal.png',
-    shortcut: '/ankit-mangal.png',
-    apple: '/ankit-mangal.png',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${profile.name}, ${profile.role} (React, Next.js)`,
+    template: `%s | ${profile.name}`,
   },
+  description,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  openGraph: {
+    type: "profile",
+    siteName: profile.name,
+    title: `${profile.name}, ${profile.role}`,
+    description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name}, ${profile.role}`,
+    description,
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fdf6ec",
 };
 
 export default function RootLayout({
@@ -24,10 +64,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${spaceGrotesk.variable} font-sans antialiased`}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${hostGrotesk.variable} ${stackSans.variable} ${gochi.variable}`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
+      <body className="font-sans antialiased">
+        <InkDefs />
         {children}
       </body>
     </html>
