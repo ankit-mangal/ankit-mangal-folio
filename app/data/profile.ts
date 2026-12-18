@@ -24,7 +24,7 @@ export const profile: Profile = {
   github: "https://github.com/ankit-mangal",
   linkedin: "https://www.linkedin.com/in/ankit-0725/",
   resumeUrl:
-    "https://drive.google.com/file/d/1KL-bY37JYHDp0YIa7WxepeYgtTn3NBjX/view?usp=drive_link",
+    "https://drive.google.com/file/d/1a1WMjtgbYfRNODsXdjbcFKn7mEAJ8ikP/view?usp=sharing",
 };
 
 export const brands = {
